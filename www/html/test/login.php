@@ -1,0 +1,23 @@
+<?php
+session_start();
+require 'config.php';
+
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+$stmt = $pdo->prepare("SELECT * FROM users 
+                       WHERE username = ? 
+                       AND password = ?");
+
+$stmt->execute([$username,$password]);
+
+if($stmt->rowCount() > 0){
+
+    $_SESSION['user'] = $username;
+
+    header("Location: home.php");
+
+}else{
+    echo "بيانات الدخول خاطئة";
+}
+?>
